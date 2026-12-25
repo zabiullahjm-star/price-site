@@ -380,10 +380,10 @@
     <!-- کارت دانلود -->
     <div class="download-card">
       <div class="version-badge">
-        <i class="fas fa-rocket"></i> نسخه ۱.۶.۳ - جدیدترین نسخه
+        <i class="fas fa-rocket"></i> نسخه <span id="latest-version">۱.۶.۳</span> - جدیدترین نسخه
       </div>
       
-      <a href="https://github.com/zabiullahjm-star/price-site/releases/download/1.6.3/application-4d693115-095a-4bc2-ac80-b76648a50865.apk" 
+      <a id="download-app" href="https://github.com/zabiullahjm-star/price-site/releases/download/1.6.3/application-4d693115-095a-4bc2-ac80-b76648a50865.apk" 
          download 
          class="btn-download pulse">
         <i class="fas fa-download"></i>
@@ -429,6 +429,28 @@
       طراحی شده با ZABI ULLAH LATIFI
     </p>
   </footer>
+
+  <script>
+    fetch(`./version.json?t=${Date.now()}`)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Version metadata request failed: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((metadata) => {
+        if (
+          typeof metadata.latestVersion !== "string" ||
+          typeof metadata.downloadUrl !== "string"
+        ) {
+          throw new Error("Invalid version metadata");
+        }
+
+        document.querySelector("#latest-version").textContent = metadata.latestVersion;
+        document.querySelector("#download-app").href = metadata.downloadUrl;
+      })
+      .catch((error) => console.error("Could not load latest app version:", error));
+  </script>
 
   <script>
     // اسکریپت برای افکت‌های تعاملی
